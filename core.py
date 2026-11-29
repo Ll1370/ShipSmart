@@ -45,7 +45,20 @@ def build_index(records, key):
     Example: records with ids A, B, A  ->  ({"A": ..., "B": ...}, ["A"])
     Target: expected O(n) time.
     """
-    raise NotImplementedError("Part 1: build_index")
+
+    index = {}
+    duplicates = []
+    seen_duplicates = set()
+
+    for record in records:
+        value = record[key]
+        if value not in index:
+            index[value] = record
+        elif value not in seen_duplicates:
+            duplicates.append(value)
+            seen_duplicates.add(value)
+
+    return index, duplicates
 
 
 # =====================================================================
@@ -61,7 +74,28 @@ def merge_sort(items, key=lambda x: x):
               (when the keys are equal, take from the LEFT half -> stable)
     Target: O(n log n).
     """
-    raise NotImplementedError("Part 2: merge_sort")
+    length = len(items)
+    if length <= 1:
+        return list(items)
+    
+    mid = length // 2
+    left = merge_sort(items[:mid], key = key)
+    right = merge_sort(items[mid:], key = key)
+
+    merged = []
+    i = 0
+    j = 0
+    while i < len(left) and j < len(right):
+        if key(left[i]) <= key(right[j]):
+            merged.append(left[i])
+            i+=1
+        else:
+            merged.append(right[j])
+            j+=1
+
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
 
 
 def lower_bound(sorted_items, target, key=lambda x: x):
@@ -73,7 +107,17 @@ def lower_bound(sorted_items, target, key=lambda x: x):
     Example: [1, 3, 3, 5, 9] with target 3 -> 1,  target 4 -> 3,  target 10 -> 5
     Target: O(log n).  Keep two pointers lo, hi and halve the range each step.
     """
-    raise NotImplementedError("Part 2: lower_bound")
+    low = 0
+    high = len(sorted_items)
+
+    while low < high:
+        mid = (low+high) // 2
+        if key(sorted_items[mid]) < target:
+            low = mid + 1
+        else:
+            high = mid
+    return low
+
 
 
 # =====================================================================
@@ -98,18 +142,63 @@ class MinHeap:
 
     def push(self, priority, item):
         """Add an item. Append at the end, then 'bubble up'. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.push")
+        arr = self._a
+        newValue = (priority, self._count, item)
+        arr.append(newValue)
+
+        i = len(arr) - 1
+        parent = (i - 1) // 2
+        while i > 0 and arr[i][:2] < arr[parent][:2]:
+            temp = arr[i]
+            arr[i] = arr[parent]
+            arr[parent] = temp
+            i = parent
+            parent = (i - 1) // 2
+
+        self._count += 1   
 
     def peek(self):
         """Return (priority, item) with the smallest priority without removing it.
         Raise IndexError if the heap is empty. O(1)."""
-        raise NotImplementedError("Part 3: MinHeap.peek")
+        arr = self._a
+        if not arr:
+            raise IndexError("Heap is empty")
+
+        priority, counter, item = arr[0]
+        return (priority, item)
 
     def pop(self):
         """Remove and return (priority, item) with the smallest priority.
         Move the last entry to the top, then 'bubble down'.
         Raise IndexError if the heap is empty. O(log n)."""
-        raise NotImplementedError("Part 3: MinHeap.pop")
+        arr = self._a
+        if not arr:
+            raise IndexError("Heap is empty")
+
+        priority, counter, item  = arr[0]
+        arr[0] = arr[len(arr) -1]
+        arr.pop()
+
+        i = 0
+        child1 = 2*i + 1
+        child2 = 2*i + 2
+        while child1 < len(arr):
+            smallest = child1
+            if child2 < len(arr) and arr[child1][:2] >= arr[child2][:2]:
+                smallest = child2
+
+            if arr[i][:2] <= arr[smallest][:2]:
+                break
+
+            temp = arr[i]
+            arr[i] = arr[smallest]
+            arr[smallest] = temp
+            i = smallest
+            child1 = 2*i + 1
+            child2 = 2*i + 2
+
+        return (priority, item)
+
 
 
 # =====================================================================
