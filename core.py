@@ -196,7 +196,6 @@ class MinHeap:
             i = smallest
             child1 = 2*i + 1
             child2 = 2*i + 2
-
         return (priority, item)
 
 
@@ -303,7 +302,35 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    if not pattern:
+        return []
+
+    # lps table
+    m = len(pattern)
+    fail = [0] * m
+    length = 0 # length of current matched prefix
+    for i in range(1, m):
+        while length > 0 and pattern[i] != pattern[length]:
+            length = fail[length - 1]
+        if pattern[i] == pattern[length]:
+            length += 1
+        fail[i] = length
+
+    # kmp search
+    n = len(text)
+    matches = []
+    j = 0 # matched characters
+    for i in range(len(text)):
+        while j > 0 and text[i] != pattern[j]:
+            j = fail[j-1]
+        if text[i] == pattern[j]:
+            j += 1
+        if j == m:
+            matches.append(i - m + 1)
+            j = fail[j-1]
+    return matches
+
+        
 
 
 # =====================================================================
