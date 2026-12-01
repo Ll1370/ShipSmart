@@ -6,9 +6,8 @@ Export this file as a PDF named `Report_ShipSmart_Lam_Merino.pdf` and submit it 
 - Project option: ShipSmart
 - Student A (Parts 1, 2, 3, 7): Lyndon Lam
 - Student B (Parts 4, 5, 6): Emily Merino
-- Why we chose this project (2-3 sentences):
 
-We chose ShipSmart because we were interested in how algorithms can improve package delivery and planning. We also liked that the project allowed us to compare different algorithms and see how they perform when solving the same problem.
+    We chose ShipSmart because we were interested in how algorithms can improve package delivery and planning. We also liked that the project allowed us to compare different algorithms and see how they perform when solving the same problem.
 
 ## 2. Links
 - Live app (Streamlit Community Cloud): https://
@@ -36,10 +35,10 @@ We chose ShipSmart because we were interested in how algorithms can improve pack
 
 ## 5. Doubling test (Speed report tab)
 
-### merge_sort
+### merge_sort:
 ![Merge Sort Doubling Test](merge_sort_test.png)
 
-### dp_select
+### dp_select:
 ![DP Select Doubling Test](dp_select_test.png)
 
 - What ratio do you see when n doubles?
@@ -81,7 +80,6 @@ Two limitations of your app or of the simulated data.
 2. The app uses simplified assumptions about package weights, delivery values, and vehicle capacity, which may not account for all real delivery constraints.
 
 ## 9. Contributions
-Each student writes 2-3 sentences on what they built and tested.
 
 Lyndon worked on Parts 1, 2, 3, and 7 of the project. He implemented the index-building and searching functions, Merge Sort, the MinHeap data structure, and the KMP string-searching algorithm. He also tested his functions to make sure they worked correctly with the project.
 
