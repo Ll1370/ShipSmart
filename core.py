@@ -350,7 +350,20 @@ def tour_brute_force(start, stops, dist):
     (do not repeat start at the end). If stops is empty return ([start], 0).
     Target: O(n!) - only for about 9 stops or fewer.
     """
-    raise NotImplementedError("Part 8: tour_brute_force")
+    if not stops:
+        return ([start], 0)
+
+    best_order = None
+    best_cost = float('inf')
+
+    for perm in permutations(stops):
+        order = [start, *perm]
+        cost = tour_cost(order, dist)
+        if cost < best_cost:
+            best_cost = cost
+            best_order = order
+
+    return (best_order, best_cost)
 
 
 def tour_heuristic(start, stops, dist):
@@ -362,7 +375,36 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
-    raise NotImplementedError("Part 8: tour_heuristic")
+    if not stops:
+        return ([start], 0)
+
+    unvisited = list(stops)
+    order = [start]
+    while unvisited:
+        curr = order[-1]
+        nearest = min(unvisited, key=lambda stop: dist[curr][stop])
+        order.append(nearest)
+        unvisited.remove(nearest)
+
+    best_cost = tour_cost(order, dist)
+
+    n = len(order)
+    improved = True
+    while improved:
+        improved = False
+        for i in range(1, n - 1):
+            for j in range(i + 1, n):
+                candidate = order[:i] + order[i:j + 1][::-1] + order[j + 1:]
+                candidate_cost = tour_cost(candidate, dist)
+                if candidate_cost < best_cost:
+                    order = candidate
+                    best_cost = candidate_cost
+                    improved = True
+                    break
+            if improved:
+                break
+
+    return (order, best_cost)
 
 
 # =====================================================================
