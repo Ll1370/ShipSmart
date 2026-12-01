@@ -10,7 +10,7 @@ Export this file as a PDF named `Report_ShipSmart_Lam_Merino.pdf` and submit it 
     We chose ShipSmart because we were interested in how algorithms can improve package delivery and planning. We also liked that the project allowed us to compare different algorithms and see how they perform when solving the same problem.
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
+- Live app (Streamlit Community Cloud): https://shipsmart-eosfzfybs9wbriwgdypqcv.streamlit.app/
 - GitHub repository: https://github.com/Ll1370/ShipSmart
 
 ## 3. Self-check result
